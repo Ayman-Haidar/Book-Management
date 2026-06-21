@@ -1,0 +1,496 @@
+/* ==========================================================================
+   Book Management — theme
+   A small, dependency-free stylesheet layered on top of Bootstrap 5.
+   Keeps the project's existing navy + coral identity, just cleaner.
+   ========================================================================== */
+
+:root {
+    /* Brand */
+    --navy-900: #12122a;
+    --navy-800: #1a1a2e;
+    --navy-700: #16213e;
+    --accent: #e94560;
+    --accent-600: #d6324c;
+    --accent-soft: rgba(233, 69, 96, 0.10);
+
+    /* Surfaces & text */
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --text: #1f2433;
+    --muted: #6b7280;
+    --border: #e7e9f2;
+
+    /* Effects */
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 2px rgba(16, 18, 38, 0.06);
+    --shadow-md: 0 6px 18px rgba(16, 18, 38, 0.08);
+    --shadow-lg: 0 12px 32px rgba(16, 18, 38, 0.12);
+    --ring: 0 0 0 3px rgba(233, 69, 96, 0.25);
+    --transition: 180ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text);
+    background-color: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--accent-600);
+}
+
+h1,
+h2,
+h3 {
+    color: var(--navy-800);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-top: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Header (brand bar)
+   -------------------------------------------------------------------------- */
+.app-header {
+    background: linear-gradient(135deg, var(--navy-800), var(--navy-700));
+    padding: 18px 28px;
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.app-header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.app-header__brand::before {
+    content: "";
+    width: 4px;
+    height: 1.4em;
+    border-radius: 4px;
+    background: var(--accent);
+}
+
+.app-header__brand:hover {
+    color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Navigation (horizontal menu strip)
+   -------------------------------------------------------------------------- */
+.app-nav {
+    background: var(--navy-900);
+    padding: 0 28px;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 64px;
+    z-index: 90;
+}
+
+.app-nav__list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+}
+
+.app-nav__link {
+    display: inline-block;
+    color: #c7cad8;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 14px 16px;
+    border-bottom: 2px solid transparent;
+    transition: color var(--transition), border-color var(--transition);
+}
+
+.app-nav__link:hover {
+    color: #fff;
+}
+
+.app-nav__link.is-active {
+    color: #fff;
+    border-bottom-color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   Main layout
+   -------------------------------------------------------------------------- */
+.app-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+.page-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-md);
+}
+
+.page-container > .container {
+    padding: 0;
+    max-width: none;
+}
+
+.page-title {
+    margin-bottom: 22px;
+    font-size: 1.6rem;
+}
+
+.page-intro {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Toolbar (search + create row on the index page)
+   -------------------------------------------------------------------------- */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.toolbar__search {
+    display: flex;
+    flex: 1 1 280px;
+    max-width: 420px;
+    gap: 8px;
+}
+
+.toolbar__search > div {
+    flex: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons (refines Bootstrap)
+   -------------------------------------------------------------------------- */
+.btn {
+    --btn-bg: var(--navy-800);
+    --btn-fg: #fff;
+    --btn-border: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    line-height: 1.2;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--btn-border);
+    background-color: var(--btn-bg);
+    color: var(--btn-fg);
+    cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition),
+        background-color var(--transition), color var(--transition),
+        border-color var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+    color: var(--btn-fg);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:focus-visible {
+    outline: none;
+    box-shadow: var(--ring);
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    border-radius: 7px;
+}
+
+.btn-primary {
+    --btn-bg: var(--accent);
+    --btn-border: var(--accent);
+}
+
+.btn-primary:hover {
+    --btn-bg: var(--accent-600);
+    --btn-border: var(--accent-600);
+}
+
+.btn-secondary {
+    --btn-bg: #eef0f6;
+    --btn-fg: var(--navy-800);
+    --btn-border: var(--border);
+}
+
+.btn-secondary:hover {
+    --btn-bg: #e3e6f0;
+    --btn-fg: var(--navy-800);
+}
+
+.btn-outline-primary {
+    --btn-bg: transparent;
+    --btn-fg: var(--accent);
+    --btn-border: var(--accent);
+}
+
+.btn-outline-primary:hover {
+    --btn-bg: var(--accent);
+    --btn-fg: #fff;
+}
+
+.btn-outline-danger {
+    --btn-bg: transparent;
+    --btn-fg: #dc2626;
+    --btn-border: #f0bcbc;
+}
+
+.btn-outline-danger:hover {
+    --btn-bg: #dc2626;
+    --btn-fg: #fff;
+    --btn-border: #dc2626;
+}
+
+/* --------------------------------------------------------------------------
+   Tables
+   -------------------------------------------------------------------------- */
+.table {
+    width: 100%;
+    margin-bottom: 22px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.table thead th {
+    background: #f7f8fc;
+    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.table tbody td {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.table tbody tr:first-child td {
+    border-top: none;
+}
+
+.table tbody tr {
+    transition: background-color var(--transition);
+}
+
+.table tbody tr:hover {
+    background-color: var(--accent-soft);
+}
+
+/* Action buttons inside a table cell */
+.actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.actions form {
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Forms
+   -------------------------------------------------------------------------- */
+.form-label {
+    display: inline-block;
+    margin-bottom: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--navy-800);
+}
+
+.form-control {
+    display: block;
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-control::placeholder {
+    color: #9aa0b4;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: var(--ring);
+}
+
+.mb-3 {
+    margin-bottom: 18px;
+}
+
+/* The Bootstrap component wrappers render an extra <div>; keep them tidy */
+.form-control + div,
+.toolbar__search > div > .form-control {
+    width: 100%;
+}
+
+/* Constrain stand-alone forms (create / edit) for readability.
+   Scoped so it never affects the search form or the inline delete form. */
+.page-container > form:not(.toolbar__search) {
+    max-width: 520px;
+}
+
+/* --------------------------------------------------------------------------
+   Alerts
+   -------------------------------------------------------------------------- */
+.alert {
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    font-size: 0.92rem;
+}
+
+.alert-danger {
+    background: #fdecec;
+    border-color: #f5c2c2;
+    color: #9b1c1c;
+}
+
+.alert ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.app-footer {
+    margin-top: auto;
+    background: var(--navy-900);
+    color: #a0a4b8;
+    text-align: center;
+    padding: 22px 28px;
+    border-top: 3px solid var(--accent);
+}
+
+.app-footer p {
+    margin: 0;
+    font-size: 0.85rem;
+    letter-spacing: 0.3px;
+}
+
+.app-footer span {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .app-header {
+        padding: 16px 18px;
+        position: static;
+    }
+
+    .app-nav {
+        padding: 0 18px;
+        position: static;
+    }
+
+    .app-main {
+        padding: 20px 14px;
+    }
+
+    .page-container {
+        padding: 18px;
+        border-radius: var(--radius);
+    }
+
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .toolbar__search {
+        max-width: none;
+    }
+
+    /* Let wide tables scroll instead of breaking the layout */
+    .table-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-scroll .table {
+        min-width: 480px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Motion preferences
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
