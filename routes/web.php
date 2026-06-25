@@ -13,6 +13,7 @@ Route::get('books/{book}/edit', [BookWebController::class,'edit'])->name('books.
 Route::delete('books/{book}', [BookWebController::class,'delete'])->name('books.delete');
 Route::put('books/{book}', [BookWebController::class,'update'])->name('books.update');
 Route::post('books', [BookWebController::class,'store'])->name('books.store');
+Route::get('books/{book}/show',[BookWebController::class,'show'])->name('books.show');
 
 Route::get('/home', function () {
     return view('home');

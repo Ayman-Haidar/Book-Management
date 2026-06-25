@@ -17,12 +17,12 @@ class BookWebController extends Controller
         //                  ->orWhere('author', 'like', "%{$search}%");
         // })->get();
 
-    // $books = Book::query()
-    //     ->when($request->search, function ($query) use ($request) {
-    //         $query->where('title', 'like', '%' . $request->search . '%')
-    //               ->orWhere('author', 'like', '%' . $request->search . '%');
-    //     })
-    //     ->paginate(3);
+        // $books = Book::query()
+        //     ->when($request->search, function ($query) use ($request) {
+        //         $query->where('title', 'like', '%' . $request->search . '%')
+        //               ->orWhere('author', 'like', '%' . $request->search . '%');
+        //     })
+        //     ->paginate(3);
 
         // $books = Book::query()
         //         ->when($request->input('search'), fn ($query, $search) =>
@@ -31,15 +31,14 @@ class BookWebController extends Controller
         //           )
         //               ->paginate(3);
 
-             $search = $request->input('search');
+        $search = $request->input('search');
 
-            $books = Book::query()
-                    ->when($search, function ($query, $search) {
-                     return $query->where('title', 'like', '%' . $search . '%')
-                             ->orWhere('author', 'like', '%' . $search . '%');
-                              })
-                            ->paginate(3);
-
+        $books = Book::query()
+            ->when($search, function ($query, $search) {
+                return $query->where('title', 'like', '%'.$search.'%')
+                    ->orWhere('author', 'like', '%'.$search.'%');
+            })
+            ->paginate(3);
 
         return view('books.index', compact('books'));
     }
@@ -48,6 +47,7 @@ class BookWebController extends Controller
     {
         return view('books.create');
     }
+
     public function edit(Book $book)
     {
         return view('books.edit', compact('book'));
@@ -56,6 +56,7 @@ class BookWebController extends Controller
     public function delete(Book $book)
     {
         $book->delete();
+
         return redirect()->route('books');
     }
 
@@ -63,14 +64,32 @@ class BookWebController extends Controller
     {
         $validated = $updateBookRequest->validated();
         $book->update($validated);
+        $book->cover()->update([
+            'color' => $updateBookRequest->input('color'),
+            'format' => $updateBookRequest->input('format'),
+        ]);
+
         return redirect()->route('books');
     }
-    public function store(StoreBookRequest $storeBookRequest, Book $book)
+
+    public function store(StoreBookRequest $storeBookRequest)
     {
         $validated = $storeBookRequest->validated();
-        Book::create($validated);
+
+        $book = Book::create($validated);
+        $book->cover()->create([
+            'color' => $storeBookRequest->input('color'),
+            'format' => $storeBookRequest->input('format'),
+        ]);
+
         return redirect()->route('books');
     }
 
+    public function show(Book $book)
+    {
+        
+        return view('books.show', compact('book'));
 
+
+    }
 }

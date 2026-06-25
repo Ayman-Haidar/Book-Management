@@ -29,6 +29,20 @@
             <label for="published_year" class="form-label">Published Year</label>
             <x-input1 name="published_year" id="published_year" value="{{ old('published_year') }}" />
         </div>
+        <div class="mb-3">
+            <label for="color" class="form-label">Cover Color</label>
+            <x-input1 name="color" id="color" value="{{ old('color') }}" />
+        </div>
+        <div class="mb-3">
+            <select name="format" id="format" class="form-select">
+                <option value="">Select Cover Format</option>
+                @foreach (App\BookFormatEnum::cases() as $format)
+                    <option value="{{ $format->value }}" {{ old('format') === $format->value ? 'selected' : '' }}>
+                        {{ $format->value }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
 
         <div class="actions">
             <x-button1 type="submit" class="btn btn-primary">Create</x-button1>

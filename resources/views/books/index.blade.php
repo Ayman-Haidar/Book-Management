@@ -22,6 +22,8 @@
                     <th>Title</th>
                     <th>Author</th>
                     <th>Published Year</th>
+                    <th>Cover Color</th>
+                    <th>Cover Format</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -32,9 +34,12 @@
                         <td>{{ $book->title }}</td>
                         <td>{{ $book->author }}</td>
                         <td>{{ $book->published_year }}</td>
+                        <td>{{ $book->cover->color ?? 'N/A' }}</td>
+                        <td>{{ $book->cover->format ?? 'N/A' }}</td>
                         <td>
                             <div class="actions">
                                 <a href="{{ route('books.edit', $book) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                                <a href="{{ route('books.show', $book) }}" class="btn btn-sm btn-outline-primary">Show</a>
                                 <form action="{{ route('books.delete', $book) }}" method="POST"
                                     onsubmit="return confirm('Are you sure you want to delete this book?');">
                                     @csrf
@@ -46,7 +51,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" style="text-align:center; color:var(--muted); padding:28px;">
+                        <td colspan="7" style="text-align:center; color:var(--muted); padding:28px;">
                             No books yet. Use “Create Book” to add one.
                         </td>
                     </tr>
