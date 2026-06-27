@@ -14,4 +14,8 @@ class Book extends Model
     {
         return $this->hasMany(Reviews::class);
     }
+    public function categories()
+    {
+        return $this->belongsToMany(Category::class);
+    }
 }

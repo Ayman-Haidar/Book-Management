@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreBookRequest;
 use App\Http\Requests\UpdateBookRequest;
 use App\Models\Book;
+use App\Models\Category;
 use Illuminate\Http\Request;
 
 class BookWebController extends Controller
@@ -34,6 +35,7 @@ class BookWebController extends Controller
         $search = $request->input('search');
 
         $books = Book::query()
+            ->with('cover', 'categories')
             ->when($search, function ($query, $search) {
                 return $query->where('title', 'like', '%'.$search.'%')
                     ->orWhere('author', 'like', '%'.$search.'%');
@@ -44,13 +46,15 @@ class BookWebController extends Controller
     }
 
     public function create()
-    {
-        return view('books.create');
+    {   $categories = Category::all();
+
+        return view('books.create', compact('categories'));
     }
 
     public function edit(Book $book)
-    {
-        return view('books.edit', compact('book'));
+    {       $categories = Category::all();
+
+          return view('books.edit', compact('book', 'categories'));
     }
 
     public function delete(Book $book)
@@ -64,10 +68,11 @@ class BookWebController extends Controller
     {
         $validated = $updateBookRequest->validated();
         $book->update($validated);
-        $book->cover()->update([
-            'color' => $updateBookRequest->input('color'),
-            'format' => $updateBookRequest->input('format'),
+       $book->cover()->updateOrCreate([], [
+        'color' => $updateBookRequest->input('color'),
+        'format' => $updateBookRequest->input('format'),
         ]);
+         $book->categories()->sync($updateBookRequest->input('categories', []));
 
         return redirect()->route('books');
     }
@@ -81,13 +86,16 @@ class BookWebController extends Controller
             'color' => $storeBookRequest->input('color'),
             'format' => $storeBookRequest->input('format'),
         ]);
+         $book->categories()->attach($storeBookRequest->input('categories', []));
 
         return redirect()->route('books');
     }
 
     public function show(Book $book)
     {
-        
+        $book->load('cover', 'review', 'categories');
+
+
         return view('books.show', compact('book'));
 
 

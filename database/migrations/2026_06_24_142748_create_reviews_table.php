@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('reviewer_name');
             $table->string('comment', 255);
             $table->decimal('rating', 5, 1);
-            $table->foreignId('book_id')->constrained()->onDelete('cascade')->unique();
+            $table->foreignId('book_id')->constrained()->onDelete('cascade');
             $table->timestamps();
         });
     }

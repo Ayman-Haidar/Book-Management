@@ -44,6 +44,19 @@
             </select>
         </div>
 
+        
+        <div class="mb-3">
+            <label class="form-label">Categories</label>
+            @foreach ($categories as $category)
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" name="categories[]"
+                        id="category_{{ $category->id }}" value="{{ $category->id }}"
+                        {{ in_array($category->id, old('categories', [])) ? 'checked' : '' }}>
+                    <label class="form-check-label" for="category_{{ $category->id }}">{{ $category->name }}</label>
+                </div>
+            @endforeach
+        </div>
+
         <div class="actions">
             <x-button1 type="submit" class="btn btn-primary">Create</x-button1>
             <a href="{{ route('books') }}" class="btn btn-secondary">Cancel</a>
