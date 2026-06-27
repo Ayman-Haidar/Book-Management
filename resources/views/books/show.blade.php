@@ -36,7 +36,7 @@
         <h3>Reviews</h3>
         @forelse ($book->review as $review)
             <div class="review-item mb-3 p-3" style="background:#f8f9fa; border-radius:8px;">
-                <p class="mb-1"><strong>{{ $review->reviewer_name }}</strong> — {{ $review->rating }}/5</p>
+                <p class="mb-1"><strong>{{ $review->reviewer_name }}</strong> — Rate:{{ $review->rating }}/5.0</p>
                 <p class="mb-0">{{ $review->comment }}</p>
             </div>
         @empty
